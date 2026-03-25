@@ -325,7 +325,6 @@ DLinkedList<T>::DLinkedList(
 template <class T>
 DLinkedList<T>::DLinkedList(const DLinkedList<T> &list)
 {
-    // TODO
     head = new Node();
     tail = new Node();
     head->next = tail;
@@ -339,7 +338,6 @@ DLinkedList<T>::DLinkedList(const DLinkedList<T> &list)
 template <class T>
 DLinkedList<T> &DLinkedList<T>::operator=(const DLinkedList<T> &list)
 {
-    // TODO
     if (this != &list) {
         clear();
         copyFrom(list);
@@ -350,7 +348,6 @@ DLinkedList<T> &DLinkedList<T>::operator=(const DLinkedList<T> &list)
 template <class T>
 DLinkedList<T>::~DLinkedList()
 {
-    // TODO
     clear();
     delete head;
     delete tail;
@@ -359,13 +356,11 @@ DLinkedList<T>::~DLinkedList()
 template <class T>
 void DLinkedList<T>::add(T e)
 {
-    // TODO
      add(count, e);
 }
 template <class T>
 void DLinkedList<T>::add(int index, T e)
 {
-    // TODO
     if (index < 0 || index > count) {
         throw out_of_range("Index out of range");
     }
@@ -389,7 +384,6 @@ typename DLinkedList<T>::Node *DLinkedList<T>::getPreviousNodeOf(int index)
      * If the index is in the first half of the list, it traverses from the head; otherwise, it traverses from the tail.
      * Efficiently navigates to the node by choosing the shorter path based on the index's position.
      */
-    // TODO
     if (index < 0 || index >= count) {
         throw std::out_of_range("Index out of range");
     }
@@ -412,7 +406,6 @@ typename DLinkedList<T>::Node *DLinkedList<T>::getPreviousNodeOf(int index)
 template <class T>
 T DLinkedList<T>::removeAt(int index)
 {
-    // TODO
     if (index < 0 || index >= count) throw std::out_of_range("Index out of range");
 
     Node *tmp = nullptr;
@@ -453,7 +446,6 @@ T DLinkedList<T>::removeAt(int index)
 template <class T>
 bool DLinkedList<T>::empty()
 {
-    // TODO
     if (count == 0) return true;
     return false;
 }
@@ -461,14 +453,12 @@ bool DLinkedList<T>::empty()
 template <class T>
 int DLinkedList<T>::size()
 {
-    // TODO
     return count;
 }
 
 template <class T>
 void DLinkedList<T>::clear()
 {
-    // TODO
     Node *tmp = head->next;
     while (tmp != tail) {
         Node *tmp1 = tmp->next;
@@ -483,7 +473,6 @@ void DLinkedList<T>::clear()
 template <class T>
 T &DLinkedList<T>::get(int index)
 {
-    // TODO
     if (index < 0 || index >= count) {
         throw std::out_of_range("Index out of range");
     }
@@ -498,7 +487,6 @@ T &DLinkedList<T>::get(int index)
 template <class T>
 int DLinkedList<T>::indexOf(T item)
 {
-    // TODO
      Node *tmp = head->next;  
     int index = 0;
 
@@ -515,7 +503,6 @@ int DLinkedList<T>::indexOf(T item)
 template <class T>
 bool DLinkedList<T>::removeItem(T item, void (*removeItemData)(T))
 {
-    // TODO
     Node *tmp = head->next;
     while (tmp != tail) {
         if (itemEqual ? itemEqual(tmp->data, item) : tmp->data == item) {
@@ -536,7 +523,6 @@ bool DLinkedList<T>::removeItem(T item, void (*removeItemData)(T))
 template <class T>
 bool DLinkedList<T>::contains(T item)
 {
-    // TODO
     return indexOf(item) != -1;
     
 //    Node *tmp = head;
@@ -560,7 +546,6 @@ string DLinkedList<T>::toString(string (*item2str)(T &))
      * @param item2str A function that converts an item of type T to a string. If null, default to string conversion of T.
      * @return A string representation of the list with elements separated by commas and enclosed in square brackets.
      */
-    // TODO
     stringstream ss;
     ss << "[";
 
@@ -586,7 +571,6 @@ void DLinkedList<T>::copyFrom(const DLinkedList<T> &list)
      * Initializes the current list to an empty state and then duplicates all data and pointers from the source list.
      * Iterates through the source list and adds each element, preserving the order of the nodes.
      */
-    // TODO
     for (Node *node = list.head->next; node != list.tail; node = node->next) {
         add(node->data);
     }
@@ -600,7 +584,6 @@ void DLinkedList<T>::removeInternalData()
      * If a custom deletion function is provided, it is used to free the user's data stored in the nodes.
      * Traverses and deletes each node between the head and tail to release memory.
      */
-    // TODO
     if (deleteUserData != 0) {
         deleteUserData(this);
     }
