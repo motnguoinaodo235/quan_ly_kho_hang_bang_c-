@@ -123,14 +123,12 @@ public:
 template <typename T>
 List1D<T>::List1D()
 {
-    // TODO
     pList = new XArrayList<T>();
 }
 
 template <typename T>
 List1D<T>::List1D(int num_elements)
 {
-    // TODO
     pList = new XArrayList<T>();
     for (int i = 0; i < num_elements; i++){
         pList->add(T());
@@ -140,7 +138,6 @@ List1D<T>::List1D(int num_elements)
 template <typename T>
 List1D<T>::List1D(const T *array, int num_elements)
 {
-    // TODO
     pList = new XArrayList<T>();
     for (int i = 0; i < num_elements; i++){
         pList->add(array[i]);
@@ -150,7 +147,6 @@ List1D<T>::List1D(const T *array, int num_elements)
 template <typename T>
 List1D<T>::List1D(const List1D<T> &other)
 {
-    // TODO
     pList = new XArrayList<T>();
     for (int i = 0; i < other.size(); i++) {
         pList->add(other.get(i)); 
@@ -160,7 +156,6 @@ List1D<T>::List1D(const List1D<T> &other)
 template <typename T>
 List1D<T>::~List1D()
 {
-    // TODO
 //    if(pList){
 //       delete pList;
 //    }
@@ -169,21 +164,18 @@ List1D<T>::~List1D()
 template <typename T>
 int List1D<T>::size() const
 {
-    // TODO
     return pList->size();
 }
 
 template <typename T>
 T List1D<T>::get(int index) const
 {
-    // TODO
     return pList->get(index);
 }
 
 template <typename T>
 void List1D<T>::set(int index, T value)
 {
-    // TODO
     pList->removeAt(index);
     pList->add(index, value);
 }
@@ -191,30 +183,27 @@ void List1D<T>::set(int index, T value)
 template <typename T>
 void List1D<T>::add(const T &value)
 {
-    // TODO
     pList->add(value);
 }
 
 template <typename T>
 void List1D<T>::removeAt(int index)
 {
-//    if (index < 0 || index >= pList->size()) {
-//        throw std::out_of_range("Index out of range");
-//    }
+   if (index < 0 || index >= pList->size()) {
+       throw std::out_of_range("Index out of range");
+   }
     pList->removeAt(index);
 }
 
 template <typename T>
 string List1D<T>::toString() const
 {
-    // TODO
     return pList->toString();
 }
 
 template <typename T>
 ostream &operator<<(ostream &os, const List1D<T> &list)
 {
-    // TODO
     os << list.toString();
     return os;
 }
@@ -223,14 +212,12 @@ ostream &operator<<(ostream &os, const List1D<T> &list)
 template <typename T>
 List2D<T>::List2D()
 {
-    // TODO
     pMatrix = new XArrayList<IList<T> *>();
 }
 
 template <typename T>
 List2D<T>::List2D(List1D<T> *array, int num_rows)
 {
-    // TODO
     if (!array || num_rows <= 0) {
         throw std::invalid_argument("Invalid array pointer or num_rows <= 0");
     }
@@ -257,7 +244,6 @@ List2D<T>::List2D(List1D<T> *array, int num_rows)
 template <typename T>
 List2D<T>::List2D(const List2D<T> &other)
 {
-    // TODO
     pMatrix = new XArrayList<IList<T> *>();
     for (int i = 0; i < other.rows(); i++) {
         List1D<T> rowCopy = other.getRow(i);
@@ -272,7 +258,6 @@ List2D<T>::List2D(const List2D<T> &other)
 template <typename T>
 List2D<T>::~List2D()
 {
-    // TODO
 //    for (int i = 0; i < pMatrix->size(); i++) {
 //        IList<T>* rowPtr = pMatrix->get(i);
 //        if (!rowPtr) {
@@ -294,36 +279,12 @@ List2D<T>::~List2D()
 template <typename T>
 int List2D<T>::rows() const
 {
-    // TODO
     return pMatrix->size();
 }
 
 template <typename T>
 void List2D<T>::setRow(int rowIndex, const List1D<T> &row)
 {
-    // TODO
-//    if (rowIndex < 0 || rowIndex >= pMatrix->size()) {
-//        throw std::out_of_range("Row index out of range");
-//    }
-//    delete pMatrix->get(rowIndex);
-//    pMatrix->add(rowIndex, (IList<T>*) new List1D<T>(row));
-//    if (rowIndex < 0 || rowIndex >= pMatrix->size()) {
-//        throw std::out_of_range("Row index out of range");
-//    }
-
-    // L?y hàng cu và xóa n?u t?n t?i
-    
-    
-//    IList<T>* oldRow = pMatrix->get(rowIndex);
-//    if (oldRow) {
-//        delete oldRow;
-//    }
-//
-//    pMatrix->removeAt(rowIndex);
-//
-//    IList<T>* newRow = reinterpret_cast<IList<T>*>(new List1D<T>(row));
-//    pMatrix->add(newRow);
-
     delete pMatrix->get(rowIndex);
     pMatrix->add(rowIndex, (IList<T>*) new List1D<T>(row));
 }
@@ -331,10 +292,9 @@ void List2D<T>::setRow(int rowIndex, const List1D<T> &row)
 template <typename T>
 T List2D<T>::get(int rowIndex, int colIndex) const
 {
-    // TODO
-//    if (rowIndex < 0 || rowIndex >= pMatrix->size()) {
-//        throw std::out_of_range("Row index out of range");
-//    }
+   if (rowIndex < 0 || rowIndex >= pMatrix->size()) {
+       throw std::out_of_range("Row index out of range");
+   }
     IList<T>* rowPtr = pMatrix->get(rowIndex);
     List1D<T>* list1DPtr = reinterpret_cast<List1D<T>*>(rowPtr);
     if (!list1DPtr) {
@@ -349,10 +309,9 @@ T List2D<T>::get(int rowIndex, int colIndex) const
 template <typename T>
 List1D<T> List2D<T>::getRow(int rowIndex) const
 {
-    // TODO
-//    if (rowIndex < 0 || rowIndex >= pMatrix->size()) {
-//        throw std::out_of_range("Row index out of range");
-//    }
+   if (rowIndex < 0 || rowIndex >= pMatrix->size()) {
+       throw std::out_of_range("Row index out of range");
+   }
     IList<T>* rowPtr = pMatrix->get(rowIndex);
     List1D<T>* list1DPtr = reinterpret_cast<List1D<T>*>(rowPtr);
     if (!list1DPtr) {
@@ -364,7 +323,6 @@ List1D<T> List2D<T>::getRow(int rowIndex) const
 template <typename T>
 string List2D<T>::toString() const
 {
-    // TODO
     stringstream ss;
     ss << "[";
     for (int i = 0; i < pMatrix->size(); i++) {
@@ -384,7 +342,6 @@ string List2D<T>::toString() const
 template <typename T>
 ostream &operator<<(ostream &os, const List2D<T> &matrix)
 {
-    // TODO
     os << matrix.toString();
     return os;
 }
@@ -413,7 +370,6 @@ void List2D<T>::removeRow(int rowIndex) {
 // -------------------- InventoryManager Method Definitions --------------------
 InventoryManager::InventoryManager()
 {
-    // TODO
     attributesMatrix = List2D<InventoryAttribute>();
     productNames = List1D<string>();
     quantities = List1D<int>();
@@ -423,7 +379,6 @@ InventoryManager::InventoryManager(const List2D<InventoryAttribute> &matrix,
                                    const List1D<string> &names,
                                    const List1D<int> &quantities)
 {
-    // TODO
     attributesMatrix = matrix;
     productNames = names;
     this->quantities = quantities;
@@ -431,7 +386,6 @@ InventoryManager::InventoryManager(const List2D<InventoryAttribute> &matrix,
 
 InventoryManager::InventoryManager(const InventoryManager &other)
 {
-    // TODO
     attributesMatrix = other.attributesMatrix;
     productNames = other.productNames;
     quantities = other.quantities;
@@ -439,34 +393,29 @@ InventoryManager::InventoryManager(const InventoryManager &other)
 
 int InventoryManager::size() const
 {
-    // TODO
     return productNames.size();
 }
 
 List1D<InventoryAttribute> InventoryManager::getProductAttributes(int index) const
 {
-    // TODO
     return attributesMatrix.getRow(index);
 }
 
 string InventoryManager::getProductName(int index) const
 {
-    // TODO
     if (index < 0 || index > productNames.size()) throw std::out_of_range("Index is invalid!");
     return productNames.get(index);
 }
 
 int InventoryManager::getProductQuantity(int index) const
 {
-    // TODO
     if (index < 0 || index > productNames.size()) throw std::out_of_range("Index is invalid!");
     return quantities.get(index);
 }
 
 void InventoryManager::updateQuantity(int index, int newQuantity)
 {
-    // TODO
-    //if (index < 0 || index >= size()) throw out_of_range("Index out of range");
+    if (index < 0 || index >= size()) throw out_of_range("Index out of range");
     for (int i = index; i < size() - 1; i++){
         productNames.set(i, productNames.get(i + 1));
         quantities.set(i, quantities.get(i + 1));
@@ -476,9 +425,6 @@ void InventoryManager::updateQuantity(int index, int newQuantity)
 
 void InventoryManager::addProduct(const List1D<InventoryAttribute> &attributes, const string &name, int quantity)
 {
-    // TODO
-    //cout << "Debug: attributesMatrix.rows() = " << attributesMatrix.rows() << endl;
-
     attributesMatrix.setRow(attributesMatrix.rows(), attributes);
     productNames.add(name);
     quantities.add(quantity);
@@ -486,10 +432,6 @@ void InventoryManager::addProduct(const List1D<InventoryAttribute> &attributes, 
 
 void InventoryManager::removeProduct(int index)
 {
-    // TODO
-    //if (index < 0 || index >= productNames.size()) throw std::out_of_range("Index is invalid!");
-    //if (index < 0 || index >= size()) throw std::out_of_range("Index is invalid!");
-
     attributesMatrix.removeRow(index); 
     productNames.removeAt(index); 
     quantities.removeAt(index);    
@@ -498,7 +440,6 @@ void InventoryManager::removeProduct(int index)
 List1D<string> InventoryManager::query(string attributeName, const double &minValue,
                                        const double &maxValue, int minQuantity, bool ascending) const
 {
-    // TODO 
     List1D<string> result;
     for (int i = 0; i < productNames.size(); i++) {
         List1D<InventoryAttribute> attributes = attributesMatrix.getRow(i);
@@ -531,7 +472,6 @@ List1D<string> InventoryManager::query(string attributeName, const double &minVa
 
 void InventoryManager::removeDuplicates()
 {
-    // TODO
     for (int i = size() - 1; i > 0; i--) { 
         for (int j = i - 1; j >= 0; j--) { 
             if (productNames.get(i) == productNames.get(j)) {
@@ -547,7 +487,6 @@ void InventoryManager::removeDuplicates()
 InventoryManager InventoryManager::merge(const InventoryManager &inv1,
                                          const InventoryManager &inv2)
 {
-    // TODO
     InventoryManager result(inv1);
     for (int i = 0; i < inv2.size(); i++) {
         result.addProduct(inv2.getProductAttributes(i), inv2.getProductName(i), inv2.getProductQuantity(i));
@@ -559,7 +498,6 @@ void InventoryManager::split(InventoryManager &section1,
                              InventoryManager &section2,
                              double ratio) const
 {
-    // TODO
     int splitIndex = size() * ratio;
     for (int i = 0; i < splitIndex; i++) {
         section1.addProduct(getProductAttributes(i), getProductName(i), getProductQuantity(i));
@@ -571,11 +509,6 @@ void InventoryManager::split(InventoryManager &section1,
 
 List2D<InventoryAttribute> InventoryManager::getAttributesMatrix(int index) const
 {
-    // TODO
-//    if (index < 0 || index >= attributesMatrix.rows()) {
-//        throw std::out_of_range("Index out of range");
-//    }
-
     List2D<InventoryAttribute> result;
     result.setRow(0, attributesMatrix.getRow(index));  
     return result;
@@ -583,11 +516,6 @@ List2D<InventoryAttribute> InventoryManager::getAttributesMatrix(int index) cons
 
 List1D<string> InventoryManager::getProductNames(int index) const
 {
-    // TODO
-//    if (index < 0 || index >= productNames.size()) {
-//        throw std::out_of_range("Index out of range");
-//    }
-
     List1D<string> result;
     result.add(productNames.get(index));  
     return result;
@@ -595,11 +523,6 @@ List1D<string> InventoryManager::getProductNames(int index) const
 
 List1D<int> InventoryManager::getQuantities(int index) const
 {
-    // TODO
-//    if (index < 0 || index >= quantities.size()) {
-//        throw std::out_of_range("Index out of range");
-//    }
-
     List1D<int> result;
     result.add(quantities.get(index));  
     return result;
@@ -607,7 +530,6 @@ List1D<int> InventoryManager::getQuantities(int index) const
 
 string InventoryManager::toString() const
 {
-    // TODO
      stringstream ss;
     ss << "InventoryManager[\n";
     ss << "  AttributesMatrix: " << attributesMatrix.toString() << ",\n";
