@@ -182,7 +182,6 @@ XArrayList<T>::XArrayList(
     bool (*itemEqual)(T &, T &),
     int capacity)
 {
-    // TODO
     this->count = 0;
     this->capacity = capacity;
     this->deleteUserData = deleteUserData;
@@ -198,7 +197,6 @@ void XArrayList<T>::copyFrom(const XArrayList<T> &list)
      * Initializes the list with the same capacity as the source list and copies all elements.
      * Also duplicates user-defined comparison and deletion functions, if applicable.
      */
-    // TODO
     delete[] data;
     this->data = new T[list.capacity];
     for (int i = 0; i < list.capacity; i++){
@@ -216,7 +214,6 @@ void XArrayList<T>::removeInternalData()
      * If a custom deletion function is provided, it is used to free the stored elements.
      * Finally, the dynamic array itself is deallocated from memory.
      */
-    // TODO
     if (this->deleteUserData)
         this->deleteUserData(this);
     delete[] this->data;
@@ -229,7 +226,6 @@ void XArrayList<T>::removeInternalData()
 template <class T>
 XArrayList<T>::XArrayList(const XArrayList<T> &list)
 {
-    // TODO
     delete[] data;
     this->data = new T[list.capacity];
     for (int i = 0; i < list.capacity; i++){
@@ -242,7 +238,6 @@ XArrayList<T>::XArrayList(const XArrayList<T> &list)
 template <class T>
 XArrayList<T> &XArrayList<T>::operator=(const XArrayList<T> &list)
 {
-    // TODO
     delete[] data;
     this->data = new T[list.capacity];
     for (int i = 0; i < list.capacity; i++){
@@ -256,7 +251,6 @@ XArrayList<T> &XArrayList<T>::operator=(const XArrayList<T> &list)
 template <class T>
 XArrayList<T>::~XArrayList()
 {
-    // TODO
     delete[] data;
     data = NULL;
     this->count = 0;
@@ -265,7 +259,6 @@ XArrayList<T>::~XArrayList()
 template <class T>
 void XArrayList<T>::add(T e)
 {
-    // TODO
     if (count >= capacity){
         ensureCapacity(count + 1);
     }
@@ -279,11 +272,10 @@ void XArrayList<T>::add(T e)
 template <class T>
 void XArrayList<T>::add(int index, T e)
 {
-    // TODO
     if (count > capacity){
         ensureCapacity(count + 1);
     } 
-    //if (index < 0 || index >= count) throw std::out_of_range("Index out of range");
+    if (index < 0 || index >= count) throw std::out_of_range("Index out of range");
     ensureCapacity(count + 1);
     for (int i = count; i >= index; i--){
         data[i] = data[i - 1];
@@ -295,8 +287,7 @@ void XArrayList<T>::add(int index, T e)
 template <class T>
 T XArrayList<T>::removeAt(int index)
 {
-    // TODO
-    //if (index < 0 || index >= count) throw std::out_of_range("Index out of range");
+    if (index < 0 || index >= count) throw std::out_of_range("Index out of range");
     for (int i = index + 1; i < count; i++){
         data[i - 1 ] = data[i];
     }
@@ -308,7 +299,6 @@ T XArrayList<T>::removeAt(int index)
 template <class T>
 bool XArrayList<T>::removeItem(T item, void (*removeItemData)(T))
 {
-    // TODO
     for (int i = 0; i < count; i++){
         if (data[i] == item){
             removeAt(i);
@@ -321,7 +311,6 @@ bool XArrayList<T>::removeItem(T item, void (*removeItemData)(T))
 template <class T>
 bool XArrayList<T>::empty()
 {
-    // TODO
     if (count == 0) return true;
     return false;
 }
@@ -329,14 +318,12 @@ bool XArrayList<T>::empty()
 template <class T>
 int XArrayList<T>::size()
 {
-    // TODO
     return count;
 }
 
 template <class T>
 void XArrayList<T>::clear()
 {
-    // TODO
     if (data != NULL){
         delete[] data;
     }
@@ -347,14 +334,12 @@ void XArrayList<T>::clear()
 template <class T>
 T &XArrayList<T>::get(int index)
 {
-    // TODO
     return data[index];
 }
 
 template <class T>
 int XArrayList<T>::indexOf(T item)
 {
-    // TODO
     for (int i = 0; i < count; i++) {
         if (itemEqual ? itemEqual(data[i], item) : data[i] == item) {  
             return i;
@@ -365,7 +350,6 @@ int XArrayList<T>::indexOf(T item)
 template <class T>
 bool XArrayList<T>::contains(T item)
 {
-    // TODO
     return indexOf(item) != -1; 
 }
 
@@ -380,7 +364,6 @@ string XArrayList<T>::toString(string (*item2str)(T &))
      * @param item2str A function pointer for converting items of type T to strings. If null, default to the string conversion of T.
      * @return A string representation of the array list with elements separated by commas and enclosed in square brackets.
      */
-    // TODO
     stringstream ss;
     ss << "[";
     for (size_t i = 0; i < count; i++) {
@@ -405,7 +388,6 @@ void XArrayList<T>::checkIndex(int index)
      * Throws an std::out_of_range exception if the index is negative or exceeds the number of elements.
      * Ensures safe access to the list's elements by preventing invalid index operations.
      */
-    // TODO
     if (index < 0 || index >= count) {
         throw std::out_of_range("Index out of range");
     }
@@ -419,7 +401,6 @@ void XArrayList<T>::ensureCapacity(int index)
      * reallocates the internal array with increased capacity, copying the existing elements to the new array.
      * In case of memory allocation failure, catches std::bad_alloc.
      */
-    // TODO
     if (index < 0) {
         throw std::out_of_range("Index out of range");
     }
